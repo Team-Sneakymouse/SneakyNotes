@@ -4,7 +4,6 @@ import com.sneakynotes.admincommands.CommandNoteAdmin
 import com.sneakynotes.commands.CommandNote
 import com.sneakynotes.listeners.ChunkListener
 import com.sneakynotes.managers.NoteManager
-import com.sneakyutils.util.TextUtility
 import net.kyori.adventure.text.Component
 import org.bukkit.command.CommandSender
 import org.bukkit.permissions.Permission
@@ -100,13 +99,9 @@ class SneakyNotes : JavaPlugin() {
             placeholders: Map<String, String>,
         ): Component {
             val prefix = instance.config.getString("messages.prefix", "")
-            var message = instance.config.getString("messages.$key", "Missing message: $key") ?: "Missing message: $key"
+            val message = instance.config.getString("messages.$key", "Missing message: $key") ?: "Missing message: $key"
 
-            placeholders.forEach { (key, value) ->
-                message = message.replace(key, value)
-            }
-
-            return TextUtility.convertToComponent((prefix + message))
+            return formatMessage(prefix + message, placeholders)
         }
 
         /**
