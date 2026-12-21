@@ -34,6 +34,10 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.2.build.+")
     compileOnly("io.github.team-sneakymouse:sneakyutils:2026.10.18-657d452bd6f4")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")
+    testImplementation("io.papermc.paper:paper-api:26.2.build.+")
+    testImplementation("io.github.team-sneakymouse:sneakyutils:2026.10.18-657d452bd6f4")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 kotlin {
@@ -52,6 +56,9 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+    }
     processResources {
         inputs.property("version", project.version.toString())
         filesMatching("paper-plugin.yml") {
