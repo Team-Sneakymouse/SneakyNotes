@@ -30,12 +30,16 @@ repositories {
     maven("https://maven.sneakyrp.com/sneakymouse")
 }
 
+val sneakyUtilsVersion = "2026.12.25-dc3b226c2894"
+
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.2.build.+")
-    compileOnly("io.github.team-sneakymouse:sneakyutils:2026.10.18-657d452bd6f4")
+    compileOnly("io.github.team-sneakymouse:sneakyutils:$sneakyUtilsVersion")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")
     testImplementation("io.papermc.paper:paper-api:26.2.build.+")
-    testImplementation("io.github.team-sneakymouse:sneakyutils:2026.10.18-657d452bd6f4")
+    testImplementation("io.github.team-sneakymouse:sneakyutils:$sneakyUtilsVersion")
+    // a mock server to report notes on (NoteReportTest)
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.2:4.117.0")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

@@ -1,6 +1,7 @@
 package com.sneakynotes.commands
 
 import com.sneakynotes.SneakyNotes
+import com.sneakyutils.signals.ChronicleEvent
 import com.sneakyutils.util.TextUtility
 import org.bukkit.Color
 import org.bukkit.command.CommandSender
@@ -111,6 +112,7 @@ class CommandNote(private val plugin: SneakyNotes) : CommandBase("note") {
             }
 
         plugin.noteManager.registerNote(display, player.name)
+        reportNote(player, userInput)
         SneakyNotes.sendMessage(sender, SneakyNotes.getMessage("note-created"))
 
         // Spy notification
@@ -146,5 +148,18 @@ class CommandNote(private val plugin: SneakyNotes) : CommandBase("note") {
             return listOf("remove").filter { it.startsWith(args[0], true) }
         }
         return emptyList()
+    }
+
+    internal companion object {
+        /** Chronicle type id (a contract for its readers: never rename); README "The admins' record". */
+        const val NOTE_PLACED = "sneakynotes.note_placed"
+
+        /** The admins' record: [player] placed a note saying [text]. It is read later, so nobody heard it. */
+        fun reportNote(
+            player: Player,
+            text: String,
+        ) {
+            ChronicleEvent.of(NOTE_PLACED).actor(player).text(text).heardBy(emptyList()).fire()
+        }
     }
 }

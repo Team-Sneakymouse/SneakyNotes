@@ -26,3 +26,15 @@ The `config.yml` allows you to customize:
 - `transformations`: Default scale and translation for the notes.
 - `remove-radius`: Default radius for the remove command.
 - `messages`: All plugin messages with MiniMessage (Adventure) support.
+
+## The admins' record
+Notes themselves are gone after a restart, so each one is reported with SneakyUtils' `ChronicleEvent` (needs SneakyUtils
+`2026.11.27-07ba26b73cd3` or newer on the server), and SneakyChronicle stores it where that plugin runs. The type id is
+a contract for the record's readers: never rename it.
+
+| Type | When | Actor | Text |
+|--|--|--|--|
+| `sneakynotes.note_placed` | `/note` placed a note | the player | what they typed, as placed: cut to the character limit, without the configured prefix |
+
+The place is where the player stands, which is where the note is. It names no hearers: a note is read later. Removing a
+note isn't reported.
