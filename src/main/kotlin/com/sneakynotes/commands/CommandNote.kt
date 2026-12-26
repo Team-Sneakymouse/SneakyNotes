@@ -44,7 +44,7 @@ class CommandNote(private val plugin: SneakyNotes) : CommandBase("note") {
             return true
         }
 
-        if (args[0] == "remove") {
+        if (args[0] in REMOVE_WORDS) {
             val radius = plugin.config.getDouble("remove-radius", 2.0)
             val nearest = plugin.noteManager.findNearestNote(sender, radius)
             if (nearest != null) {
@@ -145,12 +145,15 @@ class CommandNote(private val plugin: SneakyNotes) : CommandBase("note") {
         args: Array<String>,
     ): List<String> {
         if (args.size == 1) {
-            return listOf("remove").filter { it.startsWith(args[0], true) }
+            return REMOVE_WORDS.filter { it.startsWith(args[0], true) }
         }
         return emptyList()
     }
 
     internal companion object {
+        /** Both take away the nearest note. */
+        internal val REMOVE_WORDS = listOf("remove", "delete")
+
         /** Chronicle type id (a contract for its readers: never rename); README "The admins' record". */
         const val NOTE_PLACED = "sneakynotes.note_placed"
 
